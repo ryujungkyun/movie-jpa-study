@@ -1,5 +1,6 @@
 package com.movie.service;
 
+import com.movie.exception.MovieNotFoundException;
 import com.movie.dto.*;
 import com.movie.entity.Movie;
 import com.movie.repository.MovieRepository;
@@ -38,7 +39,7 @@ public class MovieService {
     @Transactional(readOnly = true)
     public GetMovieResponse findOne(Long movieId) {
         Movie movie = movieRepository.findById(movieId).orElseThrow(
-                () -> new IllegalStateException("없는 영화입니다.")
+                () -> new MovieNotFoundException("없는 영화입니다.")
         );
         return new GetMovieResponse(
                 movie.getId(),
@@ -71,7 +72,7 @@ public class MovieService {
     @Transactional
     public UpdateMovieResponse update(Long movieId, UpdateMovieRequest request) {
         Movie movie = movieRepository.findById(movieId).orElseThrow(
-                () -> new IllegalStateException("없는 영화입니다.")
+                () -> new MovieNotFoundException("없는 영화입니다.")
         );
 
         movie.update(
@@ -94,7 +95,7 @@ public class MovieService {
         boolean existence = movieRepository.existsById(movieId);
 
         if (!existence) {
-            throw new IllegalStateException("없는 영화입니다.");
+            throw new MovieNotFoundException("없는 영화입니다.");
         }
 
         movieRepository.deleteById(movieId);

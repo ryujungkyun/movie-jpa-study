@@ -2,6 +2,7 @@ package com.movie.controller;
 
 import com.movie.dto.*;
 import com.movie.service.MovieService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -17,7 +18,7 @@ public class MovieController {
 
     @PostMapping("/movies")
     public ResponseEntity<CreateMovieResponse> createMovie(
-            @RequestBody CreateMovieRequest request
+            @RequestBody @Valid CreateMovieRequest request
     ) {
         return ResponseEntity.status(HttpStatus.CREATED).body(movieService.createMovie(request));
     }
@@ -37,7 +38,7 @@ public class MovieController {
     @PutMapping("/movies/{movieId}")
     public ResponseEntity<UpdateMovieResponse> updateMovie(
             @PathVariable Long movieId,
-            @RequestBody UpdateMovieRequest request
+            @RequestBody @Valid UpdateMovieRequest request
     ) {
         return ResponseEntity.status(HttpStatus.OK).body(movieService.update(movieId, request));
     }
